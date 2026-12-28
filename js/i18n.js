@@ -3,6 +3,7 @@
 window.I18N = {
   en: {
     skip: "Skip to main content",
+    toTop: "Back to top",
     brandName: "Jayanta Biswas",
     brandSub: "Health & Fitness Coach",
     navAbout: "About", navServices: "Services", navProcess: "How it works", navBmi: "BMI check",

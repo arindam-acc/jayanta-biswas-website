@@ -23,6 +23,7 @@
   const original = new Map();
   $$("[data-i18n]").forEach((el) => original.set(el, el.innerHTML));
   $$("[data-i18n-alt]").forEach((el) => { el.dataset.bnAlt = el.getAttribute("alt"); });
+  $$("[data-i18n-aria]").forEach((el) => { el.dataset.bnAria = el.getAttribute("aria-label"); });
   const bnTitle = document.title;
 
   function applyStatic() {
@@ -32,6 +33,7 @@
       el.innerHTML = lang === "en" && I.en[key] != null ? esc(I.en[key]) : original.get(el);
     });
     $$("[data-i18n-alt]").forEach((el) => el.setAttribute("alt", lang === "en" ? I.en[el.dataset.i18nAlt] : el.dataset.bnAlt));
+    $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", lang === "en" ? I.en[el.dataset.i18nAria] : el.dataset.bnAria));
     document.title = lang === "en" ? "Jayanta Biswas | Health & Fitness Coach — Bardhaman" : bnTitle;
     $$(".lang-toggle button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     $$(".js-wa").forEach((a) => { a.href = waUrl(t(a.dataset.waMsg || "waHello")); });
@@ -129,7 +131,21 @@
 
   /* Header shadow + active link */
   const header = $(".site-header");
-  window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 8), { passive: true });
+  const toTop = $("#to-top");
+  toTop.hidden = false;
+  const onScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 8);
+    const show = window.scrollY > window.innerHeight * 0.8;
+    toTop.classList.toggle("show", show);
+    toTop.tabIndex = show ? 0 : -1;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    $(".brand").focus({ preventScroll: true });
+  });
   const links = $$(".nav a");
   const secObs = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
