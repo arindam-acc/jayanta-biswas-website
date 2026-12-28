@@ -12,8 +12,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Barlow+Condensed:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <!-- Icon sprite (Lucide-style line icons) -->
@@ -26,6 +26,7 @@
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.4 4.6 2.4 7.6 7.5 8.5-5.1.9-7.1 3.9-7.5 8.5-.4-4.6-2.4-7.6-7.5-8.5C9.6 9.6 11.6 6.6 12 2Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
@@ -48,6 +49,7 @@
 </svg>
 
 <a class="skip" href="#main" data-i18n="skip">মূল অংশে যান</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="site-header" id="top">
   <div class="container header-row">
@@ -61,9 +63,9 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#about" data-i18n="navAbout">পরিচিতি</a>
       <a href="#services" data-i18n="navServices">পরিষেবা</a>
+      <a href="#videos" data-i18n="navVideos">ভিডিও</a>
       <a href="#process" data-i18n="navProcess">কীভাবে কাজ হয়</a>
       <a href="#bmi" data-i18n="navBmi">BMI চেক</a>
-      <a href="#videos" data-i18n="navVideos">ভিডিও</a>
       <a href="#events" data-i18n="navEvents">অনুষ্ঠান</a>
       <a href="#coach" data-i18n="navCoach">কোচ হোন</a>
       <a href="#contact" data-i18n="navContact">যোগাযোগ</a>
@@ -84,38 +86,48 @@
 <main id="main">
   <!-- HERO -->
   <section class="hero">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="heroEyebrow">খাগড়াগড় মোড়, বর্ধমান</span></p>
+        <p class="eyebrow"><span class="pulse-dot"></span><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="heroEyebrow">খাগড়াগড় মোড়, বর্ধমান</span></p>
         <h1>
           <span data-i18n="heroTitle1">সুস্থ থাকার</span>
-          <span class="hl" data-i18n="heroTitle2">সহজ সরল উপায়</span>
+          <span class="grad-text" data-i18n="heroTitle2">সহজ সরল উপায়</span>
         </h1>
         <p class="lead" data-i18n="heroLead">ওজন কমানো বা বাড়ানো, শরীরের গড়ন ঠিক করা, সারাদিন এনার্জি ধরে রাখা — আপনার বয়স, অভ্যাস আর লক্ষ্য বুঝে ব্যক্তিগত গাইডেন্স দেন হেলথ অ্যান্ড ফিটনেস কোচ জয়ন্ত বিশ্বাস।</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#book"><svg class="ic"><use href="#i-clip"/></svg><span data-i18n="ctaBook">ফ্রি বডি চেক বুক করুন</span><svg class="ic arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-glass btn-lg js-wa" data-wa-msg="waHello" href="https://wa.me/919851728648" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="ctaWa">হোয়াটসঅ্যাপে কথা বলুন</span></a>
+        </div>
         <ul class="goal-chips" aria-label="Goals">
           <li><svg class="ic"><use href="#i-scale"/></svg><span data-i18n="chip1">ওজন কমানো / বাড়ানো</span></li>
           <li><svg class="ic"><use href="#i-body"/></svg><span data-i18n="chip2">বডি শেপ-আপ</span></li>
           <li><svg class="ic"><use href="#i-zap"/></svg><span data-i18n="chip3">এনার্জি বাড়ান</span></li>
           <li><svg class="ic"><use href="#i-heart"/></svg><span data-i18n="chip4">সুস্থ থাকুন</span></li>
         </ul>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#book"><svg class="ic"><use href="#i-clip"/></svg><span data-i18n="ctaBook">ফ্রি বডি চেক বুক করুন</span></a>
-          <a class="btn btn-wa js-wa" data-wa-msg="waHello" href="https://wa.me/919851728648" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="ctaWa">হোয়াটসঅ্যাপে কথা বলুন</span></a>
-        </div>
         <p class="hero-call"><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="callLabel">সরাসরি ফোন:</span> <a href="tel:+919851728648">98517 28648</a></p>
       </div>
       <div class="hero-media">
-        <figure class="hero-photo">
-          <img src="assets/img/event-04.jpg" width="1600" height="900" alt="জয়ন্ত বিশ্বাস একটি স্বাস্থ্য সচেতনতা সভায় বক্তব্য রাখছেন" data-i18n-alt="heroAlt">
-        </figure>
-        <div class="hero-card">
-          <img src="assets/img/profile.jpg" width="64" height="64" alt="">
+        <div class="hero-frame">
+          <img src="assets/img/event-04.jpg" width="1600" height="900" alt="জয়ন্ত বিশ্বাস একটি স্বাস্থ্য সচেতনতা সভায় বক্তব্য রাখছেন" data-i18n-alt="heroAlt" fetchpriority="high">
+        </div>
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="ring-path" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+            <text textLength="286" lengthAdjust="spacing"><textPath href="#ring-path">HEALTH • FITNESS • ENERGY • WELLNESS •</textPath></text></svg>
+          <span class="ring-core"><svg class="ic"><use href="#i-leaf"/></svg></span>
+        </div>
+        <div class="float-card fc-profile">
+          <img src="assets/img/profile.jpg" width="56" height="56" alt="">
           <div>
             <strong data-i18n="brandName">জয়ন্ত বিশ্বাস</strong>
             <span data-i18n="heroCardSub">হেলথ অ্যান্ড ফিটনেস কোচ · বর্ধমান</span>
           </div>
         </div>
-        <div class="hero-badge">
+        <div class="float-card fc-check">
+          <span class="fc-ic"><svg class="ic"><use href="#i-clip"/></svg></span>
+          <div><strong data-i18n="fcCheckT">ফ্রি বডি চেক</strong><span data-i18n="fcCheckS">প্রথম পরামর্শ বিনামূল্যে</span></div>
+        </div>
+        <div class="float-card fc-stat">
           <svg class="ic"><use href="#i-users"/></svg>
           <span><strong data-i18n="badgeN">৫.৩K+</strong> <span data-i18n="badgeT">ফেসবুক ফলোয়ার</span></span>
         </div>
@@ -123,13 +135,15 @@
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
   <!-- STATS -->
   <section class="stats" aria-label="Highlights">
     <div class="container stats-grid">
-      <div class="stat"><svg class="ic"><use href="#i-users"/></svg><strong data-i18n="stat1n">৫,৩০০+</strong><span data-i18n="stat1">ফেসবুকে মানুষ পাশে আছেন</span></div>
-      <div class="stat"><svg class="ic"><use href="#i-pin"/></svg><strong data-i18n="stat2n">২টি</strong><span data-i18n="stat2">হেলথ সেন্টার — বর্ধমান ও রানিগঞ্জ</span></div>
-      <div class="stat"><svg class="ic"><use href="#i-mic"/></svg><strong data-i18n="stat3n">নিয়মিত</strong><span data-i18n="stat3">স্বাস্থ্য সচেতনতা সভা</span></div>
-      <div class="stat"><svg class="ic"><use href="#i-clip"/></svg><strong data-i18n="stat4n">ফ্রি</strong><span data-i18n="stat4">প্রথম বডি চেক ও পরামর্শ</span></div>
+      <div class="stat reveal"><span class="stat-ic"><svg class="ic"><use href="#i-users"/></svg></span><strong class="js-count" data-count="5300" data-i18n="stat1n">৫,৩০০+</strong><span data-i18n="stat1">ফেসবুকে মানুষ পাশে আছেন</span></div>
+      <div class="stat reveal"><span class="stat-ic"><svg class="ic"><use href="#i-pin"/></svg></span><strong data-i18n="stat2n">২টি</strong><span data-i18n="stat2">হেলথ সেন্টার — বর্ধমান ও রানিগঞ্জ</span></div>
+      <div class="stat reveal"><span class="stat-ic"><svg class="ic"><use href="#i-mic"/></svg></span><strong data-i18n="stat3n">নিয়মিত</strong><span data-i18n="stat3">স্বাস্থ্য সচেতনতা সভা</span></div>
+      <div class="stat reveal"><span class="stat-ic"><svg class="ic"><use href="#i-clip"/></svg></span><strong data-i18n="stat4n">ফ্রি</strong><span data-i18n="stat4">প্রথম বডি চেক ও পরামর্শ</span></div>
     </div>
   </section>
 
@@ -141,7 +155,7 @@
         <img class="about-side" src="assets/img/event-09.jpg" width="1280" height="720" alt="" loading="lazy">
       </div>
       <div class="about-copy">
-        <p class="kicker" data-i18n="aboutKicker">পরিচিতি</p>
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="aboutKicker">পরিচিতি</span></p>
         <h2 data-i18n="aboutTitle">নমস্কার, আমি জয়ন্ত বিশ্বাস</h2>
         <p class="lead" data-i18n="aboutLead">আমি বর্ধমানের মানুষ, একজন হেলথ অ্যান্ড ফিটনেস কোচ। আমার একটাই লক্ষ্য — সাধারণ মানুষকে সহজ ভাষায়, সহজ উপায়ে সুস্থ জীবনের পথে নিয়ে আসা।</p>
         <p data-i18n="aboutBody">ভালো থাকার জন্য কঠিন ডায়েট বা দামী জিম লাগে না। লাগে সঠিক পুষ্টি, পর্যাপ্ত জল, নিয়মিত হাঁটাচলা আর রোজকার ছোট ছোট ভালো অভ্যাস — আর পাশে একজন মানুষ, যিনি রোজ খোঁজ নেবেন। আমি ঠিক সেই কাজটাই করি।</p>
@@ -160,7 +174,7 @@
   <section class="section section-tint" id="services">
     <div class="container">
       <div class="section-head">
-        <p class="kicker" data-i18n="servKicker">পরিষেবা</p>
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="servKicker">পরিষেবা</span></p>
         <h2 data-i18n="servTitle">আপনার লক্ষ্য যা-ই হোক, পথ আছে</h2>
         <p data-i18n="servLead">প্রথমে আপনার শরীর আর অভ্যাস বোঝা, তারপর সেই অনুযায়ী প্ল্যান — কোনো এক-মাপ-সবার-জন্য নিয়ম নয়।</p>
       </div>
@@ -168,11 +182,30 @@
     </div>
   </section>
 
+  <!-- VIDEOS -->
+  <section class="section" id="videos">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="vidKicker">ভিডিও</span></p>
+        <h2 data-i18n="vidTitle">মানুষের অভিজ্ঞতা, সেশনের মুহূর্ত</h2>
+        <p data-i18n="vidLead">ফেসবুকে আমার রিলস থেকে বাছাই করা কিছু ভিডিও — ক্লায়েন্টদের নিজের মুখে অভিজ্ঞতা, হেলথ সেশন আর অনুষ্ঠান।</p>
+      </div>
+      <div class="filter" role="tablist" aria-label="Video filter" id="vid-filter">
+        <button type="button" role="tab" aria-selected="true" data-f="all" data-i18n="fAll">সব</button>
+        <button type="button" role="tab" aria-selected="false" data-f="story" data-i18n="fStory">ক্লায়েন্টের কথা</button>
+        <button type="button" role="tab" aria-selected="false" data-f="session" data-i18n="fSession">হেলথ সেশন</button>
+        <button type="button" role="tab" aria-selected="false" data-f="event" data-i18n="fEvent">অনুষ্ঠান</button>
+      </div>
+      <div class="video-grid" id="video-grid"></div>
+      <p class="center"><a class="btn btn-outline" href="https://www.facebook.com/jayanta.biswas.593199/reels/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-fb"/></svg><span data-i18n="vidMore">ফেসবুকে সব রিলস দেখুন</span></a></p>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section class="section" id="process">
     <div class="container">
       <div class="section-head">
-        <p class="kicker" data-i18n="procKicker">কীভাবে কাজ হয়</p>
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="procKicker">কীভাবে কাজ হয়</span></p>
         <h2 data-i18n="procTitle">চারটি সহজ ধাপে শুরু</h2>
       </div>
       <ol class="steps" id="steps"></ol>
@@ -185,7 +218,7 @@
   <section class="section section-dark" id="bmi">
     <div class="container bmi-grid">
       <div class="bmi-copy">
-        <p class="kicker" data-i18n="bmiKicker">ফ্রি টুল</p>
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="bmiKicker">ফ্রি টুল</span></p>
         <h2 data-i18n="bmiTitle">আপনার BMI কত? এক মিনিটে জেনে নিন</h2>
         <p data-i18n="bmiLead">উচ্চতা আর ওজন দিন — আপনার BMI, কোন পর্যায়ে আছেন আর আপনার উচ্চতায় সুস্থ ওজনের পরিসর দেখিয়ে দেব। এখানে ভারতীয়দের জন্য প্রস্তাবিত মাপকাঠি ব্যবহার করা হয়েছে।</p>
         <p class="small muted-light" data-i18n="bmiDisclaimer">BMI শুধু একটা প্রাথমিক ধারণা দেয় — পেশি, বয়স বা শারীরিক অবস্থা বোঝায় না। সঠিক মূল্যায়নের জন্য ফ্রি বডি চেক করান।</p>
@@ -222,30 +255,11 @@
     </div>
   </section>
 
-  <!-- VIDEOS -->
-  <section class="section" id="videos">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker" data-i18n="vidKicker">ভিডিও</p>
-        <h2 data-i18n="vidTitle">মানুষের অভিজ্ঞতা, সেশনের মুহূর্ত</h2>
-        <p data-i18n="vidLead">ফেসবুকে আমার রিলস থেকে বাছাই করা কিছু ভিডিও — ক্লায়েন্টদের নিজের মুখে অভিজ্ঞতা, হেলথ সেশন আর অনুষ্ঠান।</p>
-      </div>
-      <div class="filter" role="tablist" aria-label="Video filter" id="vid-filter">
-        <button type="button" role="tab" aria-selected="true" data-f="all" data-i18n="fAll">সব</button>
-        <button type="button" role="tab" aria-selected="false" data-f="story" data-i18n="fStory">ক্লায়েন্টের কথা</button>
-        <button type="button" role="tab" aria-selected="false" data-f="session" data-i18n="fSession">হেলথ সেশন</button>
-        <button type="button" role="tab" aria-selected="false" data-f="event" data-i18n="fEvent">অনুষ্ঠান</button>
-      </div>
-      <div class="video-grid" id="video-grid"></div>
-      <p class="center"><a class="btn btn-outline" href="https://www.facebook.com/jayanta.biswas.593199/reels/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-fb"/></svg><span data-i18n="vidMore">ফেসবুকে সব রিলস দেখুন</span></a></p>
-    </div>
-  </section>
-
   <!-- EVENTS -->
   <section class="section section-tint" id="events">
     <div class="container">
       <div class="section-head">
-        <p class="kicker" data-i18n="evKicker">অনুষ্ঠান ও সম্মাননা</p>
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="evKicker">অনুষ্ঠান ও সম্মাননা</span></p>
         <h2 data-i18n="evTitle">মানুষের মাঝে, মঞ্চে ও সভায়</h2>
         <p data-i18n="evLead">স্বাস্থ্য সচেতনতা সভা, ট্রেনিং, সম্মাননা আর নতুন সেন্টারের সূচনা — কাজের কিছু মুহূর্ত।</p>
       </div>
@@ -257,7 +271,7 @@
   <section class="section coach" id="coach">
     <div class="container coach-grid">
       <div>
-        <p class="kicker" data-i18n="coachKicker">কোচ হোন</p>
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="coachKicker">কোচ হোন</span></p>
         <h2 data-i18n="coachTitle">আপনিও কি অন্যদের সুস্থ রাখতে চান?</h2>
         <p class="lead" data-i18n="coachLead">যাঁরা নিজে সুস্থ জীবনে ফিরেছেন, তাঁরাই অন্যদের সবচেয়ে ভালো বোঝাতে পারেন। আগ্রহ থাকলে আমি শেখাব কীভাবে মানুষকে গাইড করতে হয়।</p>
         <ul class="ticks">
@@ -279,7 +293,7 @@
   <section class="section" id="book">
     <div class="container book-grid">
       <div class="book-copy">
-        <p class="kicker" data-i18n="bookKicker">অ্যাপয়েন্টমেন্ট</p>
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="bookKicker">অ্যাপয়েন্টমেন্ট</span></p>
         <h2 data-i18n="bookTitle">ফ্রি বডি চেক বুক করুন</h2>
         <p data-i18n="bookLead">ফর্মটি পূরণ করে পাঠান — আপনার তথ্য সহ হোয়াটসঅ্যাপ মেসেজ তৈরি হয়ে যাবে। আমি নিজে উত্তর দিয়ে সময় ঠিক করব।</p>
         <ul class="book-info">
@@ -319,7 +333,7 @@
   <section class="section section-tint" id="contact">
     <div class="container contact-grid">
       <div>
-        <p class="kicker" data-i18n="ctKicker">যোগাযোগ</p>
+        <p class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="ctKicker">যোগাযোগ</span></p>
         <h2 data-i18n="ctTitle">দেখা করুন বা ফোন করুন</h2>
         <div class="centres" id="centres"></div>
         <div class="contact-links">
@@ -336,6 +350,18 @@
 </main>
 
 <footer class="site-footer">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2 data-i18n="bandTitle">সুস্থ জীবনের শুরু হোক আজ থেকেই</h2>
+        <p data-i18n="bandLead">প্রথম বডি চেক ও পরামর্শ বিনামূল্যে। একবার কথা বলেই দেখুন।</p>
+      </div>
+      <div class="band-ctas">
+        <a class="btn btn-primary btn-lg" href="#book"><svg class="ic"><use href="#i-clip"/></svg><span data-i18n="ctaBook">ফ্রি বডি চেক বুক করুন</span></a>
+        <a class="btn btn-glass btn-lg" href="tel:+919851728648"><svg class="ic"><use href="#i-phone"/></svg>98517 28648</a>
+      </div>
+    </div>
+  </div>
   <div class="container footer-grid">
     <div>
       <p class="footer-name" data-i18n="brandName">জয়ন্ত বিশ্বাস</p>
@@ -360,8 +386,8 @@
   <p id="lb-cap"></p>
 </dialog>
 
-<script src="js/data.js?v=2"></script>
-<script src="js/i18n.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/i18n.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

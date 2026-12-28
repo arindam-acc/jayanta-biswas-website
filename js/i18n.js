@@ -4,6 +4,9 @@ window.I18N = {
   en: {
     skip: "Skip to main content",
     toTop: "Back to top",
+    fcCheckT: "Free body check", fcCheckS: "First consultation is free",
+    bandTitle: "Start your healthier life today",
+    bandLead: "Your first body check and consultation are free. Just talk to me once.",
     brandName: "Jayanta Biswas",
     brandSub: "Health & Fitness Coach",
     navAbout: "About", navServices: "Services", navProcess: "How it works", navBmi: "BMI check",
@@ -84,6 +87,7 @@ window.I18N = {
 
   ui: {
     bn: {
+      marquee: ["ওজন কমানো", "ওজন বাড়ানো", "বডি শেপ-আপ", "সারাদিন এনার্জি", "সঠিক পুষ্টি", "পর্যাপ্ত জল", "রোজকার ফলো-আপ", "ফ্রি বডি চেক"],
       menuOpen: "মেনু খুলুন", menuClose: "মেনু বন্ধ করুন",
       waHello: "নমস্কার জয়ন্তবাবু, আমি আপনার ওয়েবসাইট দেখে যোগাযোগ করছি। সুস্থ থাকার ব্যাপারে কথা বলতে চাই।",
       waCoach: "নমস্কার জয়ন্তবাবু, আমি ওয়েলনেস কোচ হওয়ার ব্যাপারে জানতে চাই।",
@@ -105,6 +109,7 @@ window.I18N = {
       dash: "—"
     },
     en: {
+      marquee: ["Weight loss", "Healthy weight gain", "Body shape-up", "All-day energy", "Right nutrition", "Enough water", "Daily follow-up", "Free body check"],
       menuOpen: "Open menu", menuClose: "Close menu",
       waHello: "Hello Jayanta ji, I found your website and would like to talk about getting healthy.",
       waCoach: "Hello Jayanta ji, I'd like to know about becoming a wellness coach.",

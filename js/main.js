@@ -102,11 +102,25 @@
     fillSelect($("#b-time"), S.timeOpts, false);
   }
 
+  function renderMarquee() {
+    const items = I.ui[lang].marquee.map((w) => `<span class="marquee-item">${esc(w)} ${icon("i-spark")}</span>`).join("");
+    $("#marquee").innerHTML = items + items;
+  }
+
+  function stagger() {
+    [".card-grid", ".steps", ".programs", ".stats-grid"].forEach((sel) => {
+      $$(sel + " > .reveal").forEach((el, i) => el.style.setProperty("--i", i % 6));
+    });
+  }
+
   function renderAll() {
     applyStatic();
+    renderMarquee();
     renderServices(); renderSteps(); renderVideos(); renderGallery(); renderCentres(); renderSelects();
     if (lastBmi) showBmi(lastBmi.bmi, lastBmi.hM, lastBmi.kg);
+    stagger();
     observeReveal();
+    observeCounts();
   }
 
   /* ---------- Language ---------- */
@@ -132,9 +146,12 @@
   /* Header shadow + active link */
   const header = $(".site-header");
   const toTop = $("#to-top");
+  const progress = $("#progress");
   toTop.hidden = false;
   const onScroll = () => {
     header.classList.toggle("scrolled", window.scrollY > 8);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.setProperty("--p", max > 0 ? (window.scrollY / max).toFixed(4) : 0);
     const show = window.scrollY > window.innerHeight * 0.8;
     toTop.classList.toggle("show", show);
     toTop.tabIndex = show ? 0 : -1;
@@ -266,6 +283,34 @@
   function observeReveal() {
     $$(".reveal:not(.in)").forEach((el) => { if (revObs) revObs.observe(el); else el.classList.add("in"); });
   }
+
+  /* ---------- Count-up stats ---------- */
+  function countUp(el) {
+    const target = Number(el.dataset.count);
+    if (reduce || !target) return;
+    const t0 = performance.now(), dur = 1400;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const v = Math.round(target * e).toLocaleString("en-IN");
+      el.textContent = (lang === "bn" ? bnDigits(v) : v) + "+";
+      if (k < 1) requestAnimationFrame(step);
+      else el.innerHTML = lang === "en" && I.en[el.dataset.i18n] != null ? esc(I.en[el.dataset.i18n]) : original.get(el);
+    };
+    requestAnimationFrame(step);
+  }
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting && !en.target.dataset.done) { en.target.dataset.done = "1"; countUp(en.target); countObs.unobserve(en.target); } });
+  }, { threshold: 0.6 });
+  function observeCounts() { $$(".js-count").forEach((el) => { if (!el.dataset.done) countObs.observe(el); }); }
+
+  /* ---------- Card spotlight ---------- */
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest && e.target.closest(".card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }, { passive: true });
 
   $("#year").textContent = new Date().getFullYear();
   renderAll();
